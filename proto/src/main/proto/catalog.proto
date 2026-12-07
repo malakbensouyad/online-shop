@@ -1,0 +1,19 @@
+syntax = "proto3";
+package shop.catalog;
+option java_multiple_files = true;
+option java_package = "shop.catalog";
+
+service CatalogService {
+  rpc GetProduct (GetProductRequest) returns (Product);            // unary
+  rpc ListProducts (ListProductsRequest) returns (stream Product); // server streaming
+}
+
+message GetProductRequest { string product_id = 1; }
+message ListProductsRequest {}
+message Product {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  string category = 5;
+}

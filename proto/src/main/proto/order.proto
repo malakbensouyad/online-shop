@@ -1,0 +1,23 @@
+syntax = "proto3";
+package shop.order;
+option java_multiple_files = true;
+option java_package = "shop.order";
+
+service OrderService {
+  rpc PlaceOrder (PlaceOrderRequest) returns (OrderResponse);
+  rpc ListOrders (ListOrdersRequest) returns (stream OrderResponse);
+}
+
+message OrderItem { string product_id = 1; int32 quantity = 2; }
+message PlaceOrderRequest {
+  string customer_id = 1;
+  repeated OrderItem items = 2;
+}
+message ListOrdersRequest { string customer_id = 1; }
+message OrderResponse {
+  string order_id = 1;
+  string customer_id = 2;
+  repeated OrderItem items = 3;
+  string status = 4;   // CONFIRMED, REJECTED
+  string message = 5;
+}

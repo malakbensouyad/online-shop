@@ -1,0 +1,19 @@
+syntax = "proto3";
+package shop.inventory;
+option java_multiple_files = true;
+option java_package = "shop.inventory";
+
+service InventoryService {
+  rpc CheckStock (StockRequest) returns (StockResponse);
+  rpc ReserveStock (ReserveRequest) returns (ReserveResponse);
+  rpc ReleaseStock (ReserveRequest) returns (ReserveResponse);
+}
+
+message StockRequest { string product_id = 1; }
+message StockResponse { string product_id = 1; int32 quantity = 2; }
+message ReserveRequest {
+  string order_id = 1;
+  string product_id = 2;
+  int32 quantity = 3;
+}
+message ReserveResponse { bool success = 1; string message = 2; }
