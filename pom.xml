@@ -35,5 +35,6 @@
   	<module>inventory-service</module>
   	<module>order-service</module>
   	<module>client-cli</module>
+  	<module>payment-service</module>
   </modules>
 </project>

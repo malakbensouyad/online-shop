@@ -1,0 +1,22 @@
+syntax = "proto3";
+package shop.payment;
+option java_multiple_files = true;
+option java_package = "shop.payment";
+
+service PaymentService {
+  rpc Pay (PayRequest) returns (PayResponse);
+  rpc Refund (RefundRequest) returns (RefundResponse);
+}
+
+message PayRequest {
+  string order_id = 1;
+  string customer_id = 2;
+  double amount = 3;
+}
+message PayResponse {
+  bool success = 1;
+  string message = 2;
+  string payment_id = 3;
+}
+message RefundRequest { string order_id = 1; }
+message RefundResponse { bool success = 1; string message = 2; }
